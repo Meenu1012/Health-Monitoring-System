@@ -73,8 +73,7 @@ function Dashboard() {
 
       const responses = await Promise.all(requests);
 
-      const [patientRes, healthRes, appointmentRes, usersRes] =
-        responses;
+      const usersRes = isAdmin ? responses[3] : null;
 
       if (responses.some((response) => response.status === 401)) {
         localStorage.removeItem("token");
@@ -744,3 +743,4 @@ const scheduledBadge = {
 };
 
 export default Dashboard;
+

@@ -33,7 +33,7 @@ function Reports() {
     Authorization: `Bearer ${localStorage.getItem("token")}`,
   });
 
-  const handleUnauthorized = (status) => {
+  const handleUnauthorized = useCallback((status) => {
     if (status === 401) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
@@ -41,7 +41,7 @@ function Reports() {
       return true;
     }
     return false;
-  };
+  }, [navigate]);
 
   const loadPatients = useCallback(async () => {
     try {
@@ -63,7 +63,7 @@ function Reports() {
     } catch (error) {
       setMessage(error.message);
     }
-  }, [API_URL, navigate]);
+  }, [API_URL, handleUnauthorized]);
 
   const loadHealthData = useCallback(async () => {
     try {
@@ -83,7 +83,7 @@ function Reports() {
     } catch (error) {
       setMessage(error.message);
     }
-  }, [API_URL, navigate]);
+  }, [API_URL, handleUnauthorized]);
 
   useEffect(() => {
     if (!token) {
@@ -519,3 +519,6 @@ function Reports() {
 }
 
 export default Reports;
+
+
+

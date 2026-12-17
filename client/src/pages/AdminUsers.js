@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import "./AdminUsers.css";
 
 function AdminUsers() {
@@ -20,7 +20,7 @@ function AdminUsers() {
     "patient",
   ];
 
-  const loadUsers = async () => {
+  const loadUsers = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -45,11 +45,11 @@ function AdminUsers() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [API_URL]);
 
   useEffect(() => {
     loadUsers();
-  }, []);
+  }, [loadUsers]);
 
   const updateRole = async (userId, newRole) => {
     const confirmed = window.confirm(
@@ -232,3 +232,6 @@ function AdminUsers() {
 }
 
 export default AdminUsers;
+
+
+
