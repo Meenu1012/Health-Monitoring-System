@@ -1,93 +1,310 @@
+
 const express = require("express");
 const router = express.Router();
+
+const mongoose = require("mongoose");
 const Patient = require("../models/Patient");
+const Health = require("../models/Health");
+const User = require("../models/User");
+const { protect, authorize } = require("../middleware/authMiddleware");
 
-// Add Patient
-router.post("/add", async (req, res) => {
-  try {
-    const patient = new Patient(req.body);
-    await patient.save();
+const staffRoles = [
+  "admin",
+  "doctor",
+  "nurse",
+  "receptionist",
+];
 
-    res.status(201).json({
-      message: "Patient added successfully",
-      patient,
-    });
-  } catch (error) {
-    res.status(500).json({
-      message: "Error adding patient",
-      error: error.message,
-    });
+// ===============================
+// ADD PATIENT
+// ===============================
+router.post(
+  "/add",
+  protect,
+  authorize(...staffRoles),
+  async (req, res) => {
+    try {
+      const { name, age, gender, disease, phone } = req.body;
+
+      if (!name || !age || !gender || !disease || !phone) {
+        return res.status(400).json({
+          success: false,
+          message: "Please provide all patient details.",
+        });
+      }
+
+      const patient = new Patient({
+        name,
+        age,
+        gender,
+        disease,
+        phone,
+        createdBy: req.user._id,
+      });
+
+      await patient.save();
+
+      res.status(201).json({
+        success: true,
+        message: "Patient added successfully",
+        patient,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Error adding patient",
+        error: error.message,
+      });
+    }
   }
-});
+);
 
-// Get All Patients
-router.get("/", async (req, res) => {
+// ===============================
+// LINK PATIENT TO LOGIN ACCOUNT
+// ADMIN ONLY
+// ===============================
+router.post(
+  "/link/:patientId",
+  protect,
+  authorize("admin"),
+  async (req, res) => {
+    try {
+      const { patientId } = req.params;
+      const { userId } = req.body;
+
+      if (
+        !mongoose.Types.ObjectId.isValid(patientId) ||
+        !mongoose.Types.ObjectId.isValid(userId || "")
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid patient ID or user ID.",
+        });
+      }
+
+      const patient = await Patient.findById(patientId);
+
+      if (!patient) {
+        return res.status(404).json({
+          success: false,
+          message: "Patient record not found.",
+        });
+      }
+
+      if (patient.linkedUser) {
+        return res.status(409).json({
+          success: false,
+          message: "This patient is already linked to an account.",
+        });
+      }
+
+      const user = await User.findById(userId);
+
+      if (!user) {
+        return res.status(404).json({
+          success: false,
+          message: "User account not found.",
+        });
+      }
+
+      if (user.role !== "patient") {
+        return res.status(400).json({
+          success: false,
+          message: "Only patient accounts can be linked.",
+        });
+      }
+
+      const existingLink = await Patient.findOne({
+        linkedUser: userId,
+      });
+
+      if (existingLink) {
+        return res.status(409).json({
+          success: false,
+          message: "This account is already linked to another patient.",
+        });
+      }
+
+      const linkedPatient = await Patient.findOneAndUpdate(
+        {
+          _id: patientId,
+          linkedUser: null,
+        },
+        {
+          $set: {
+            linkedUser: userId,
+          },
+        },
+        {
+          new: true,
+          runValidators: true,
+        }
+      );
+
+      if (!linkedPatient) {
+        return res.status(409).json({
+          success: false,
+          message: "Patient was linked by another request. Please check again.",
+        });
+      }
+
+      res.json({
+        success: true,
+        message: "Patient account linked successfully.",
+        patient: linkedPatient,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Error linking patient account.",
+        error: error.message,
+      });
+    }
+  }
+);
+
+// ===============================
+// GET PATIENTS
+// Staff: All patients
+// Patient: Own linked record only
+// ===============================
+router.get("/", protect, async (req, res) => {
   try {
-    const patients = await Patient.find();
-    res.json(patients);
+    const role = req.user.role || "patient";
+
+    let patients;
+
+    if (staffRoles.includes(role)) {
+      patients = await Patient.find().sort({ createdAt: -1 });
+    } else {
+      patients = await Patient.find({
+        linkedUser: req.user._id,
+      }).sort({ createdAt: -1 });
+    }
+
+    res.json({
+      success: true,
+      patients,
+    });
   } catch (error) {
     res.status(500).json({
+      success: false,
       message: "Error fetching patients",
       error: error.message,
     });
   }
 });
 
-// Update Patient
-router.put("/update/:id", async (req, res) => {
-  console.log("Update request received");
-  console.log("Patient ID:", req.params.id);
-  console.log("Updated Data:", req.body);
+// ===============================
+// UPDATE PATIENT
+// ===============================
+router.put(
+  "/update/:id",
+  protect,
+  authorize("admin", "doctor", "nurse"),
+  async (req, res) => {
+    try {
+      if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid patient ID",
+        });
+      }
 
-  try {
-    const patient = await Patient.findById(req.params.id);
+      const { name, age, gender, disease, phone } = req.body;
 
-    if (!patient) {
-      return res.status(404).json({
-        message: "Patient not found",
+      const updatedPatient = await Patient.findByIdAndUpdate(
+        req.params.id,
+        {
+          $set: {
+            name,
+            age,
+            gender,
+            disease,
+            phone,
+          },
+        },
+        {
+          new: true,
+          runValidators: true,
+        }
+      );
+
+      if (!updatedPatient) {
+        return res.status(404).json({
+          success: false,
+          message: "Patient not found",
+        });
+      }
+
+      res.json({
+        success: true,
+        message: "Patient updated successfully",
+        patient: updatedPatient,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Error updating patient",
+        error: error.message,
       });
     }
-
-    patient.name = req.body.name;
-    patient.age = req.body.age;
-    patient.disease = req.body.disease;
-
-    await patient.save();
-
-    res.json({
-      message: "Patient updated successfully",
-      patient,
-    });
-
-  } catch (error) {
-    res.status(500).json({
-      message: "Error updating patient",
-      error: error.message,
-    });
   }
-});
+);
 
-// Delete Patient
-router.delete("/delete/:id", async (req, res) => {
-  try {
-    const patient = await Patient.findByIdAndDelete(req.params.id);
+// ===============================
+// DELETE PATIENT
+// ADMIN ONLY
+// Prevent deletion if health records exist
+// ===============================
+router.delete(
+  "/delete/:id",
+  protect,
+  authorize("admin"),
+  async (req, res) => {
+    try {
+      if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid patient ID",
+        });
+      }
 
-    if (!patient) {
-      return res.status(404).json({
-        message: "Patient not found",
+      const patient = await Patient.findById(req.params.id);
+
+      if (!patient) {
+        return res.status(404).json({
+          success: false,
+          message: "Patient not found",
+        });
+      }
+
+      const existingHealthRecord = await Health.exists({
+        patient: req.params.id,
+      });
+
+      if (existingHealthRecord) {
+        return res.status(409).json({
+          success: false,
+          message:
+            "This patient has health records and cannot be deleted. Please preserve the patient's medical history.",
+        });
+      }
+
+      await Patient.findByIdAndDelete(req.params.id);
+
+      res.json({
+        success: true,
+        message: "Patient deleted successfully",
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Error deleting patient",
+        error: error.message,
       });
     }
-
-    res.json({
-      message: "Patient deleted successfully",
-    });
-
-  } catch (error) {
-    res.status(500).json({
-      message: "Error deleting patient",
-      error: error.message,
-    });
   }
-});
+);
 
 module.exports = router;

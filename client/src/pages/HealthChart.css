@@ -1,0 +1,245 @@
+
+.analytics-page {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 20px 40px;
+}
+
+.analytics-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.analytics-eyebrow {
+  color: #0d9488;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.analytics-heading h1 {
+  color: #173b46;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.analytics-heading p,
+.analytics-section-heading p,
+.analytics-chart-heading p {
+  color: #71858c;
+  font-size: 14px;
+  margin: 0;
+}
+
+.analytics-heading-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #e1f5f2;
+  color: #0d9488;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.analytics-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.analytics-summary-card {
+  background: white;
+  border: 1px solid #e5eeee;
+  border-radius: 14px;
+  padding: 19px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  box-shadow: 0 5px 20px rgba(22, 78, 85, 0.04);
+}
+
+.analytics-summary-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.analytics-summary-icon.teal {
+  background: #e2f6f2;
+  color: #0d9488;
+}
+
+.analytics-summary-icon.blue {
+  background: #e8f1ff;
+  color: #3975c7;
+}
+
+.analytics-summary-icon.orange {
+  background: #fff2e4;
+  color: #d88a34;
+}
+
+.analytics-summary-icon.purple {
+  background: #f1eaff;
+  color: #8659c8;
+}
+
+.analytics-summary-card p {
+  color: #75878d;
+  font-size: 12px;
+  margin: 0 0 7px;
+}
+
+.analytics-summary-card h2 {
+  color: #173b46;
+  font-size: 22px;
+  margin: 0;
+}
+
+.analytics-summary-card small {
+  color: #829297;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.analytics-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.analytics-section-heading h2 {
+  color: #173b46;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.analytics-record-count {
+  background: #e8f7f4;
+  color: #0d887e;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.analytics-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.analytics-chart-card {
+  background: white;
+  border: 1px solid #e5eeee;
+  border-radius: 15px;
+  padding: 23px 18px;
+  box-shadow: 0 5px 20px rgba(22, 78, 85, 0.04);
+  min-width: 0;
+}
+
+.analytics-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 10px;
+}
+
+.analytics-chart-heading h3 {
+  color: #244b55;
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.analytics-chart-heading p {
+  font-size: 12px;
+}
+
+.analytics-chart-icon {
+  color: #0d9488;
+  background: #e8f7f4;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.analytics-bp-card {
+  margin-top: 22px;
+}
+
+.analytics-state {
+  background: white;
+  border: 1px solid #e5eeee;
+  padding: 35px;
+  border-radius: 14px;
+  text-align: center;
+  color: #71858c;
+}
+
+.analytics-state h3 {
+  color: #173b46;
+}
+
+.analytics-error {
+  color: #c03939;
+  background: #fff0f0;
+}
+
+.analytics-note {
+  text-align: center;
+  color: #8a9ba0;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+@media (max-width: 900px) {
+  .analytics-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .analytics-page {
+    margin-top: 22px;
+    padding: 0 12px 30px;
+  }
+
+  .analytics-heading h1 {
+    font-size: 24px;
+  }
+
+  .analytics-chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-chart-card {
+    padding: 17px 10px;
+  }
+
+  .analytics-section-heading {
+    align-items: flex-start;
+  }
+}

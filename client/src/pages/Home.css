@@ -1,0 +1,280 @@
+
+.home-page {
+  color: #24454b;
+}
+
+.hero-section {
+  min-height: 390px;
+  padding: 45px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #e3f7f3, #eff7ff);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.hero-tag {
+  color: #0d9488;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.2;
+  margin: 18px 0;
+  color: #17434b;
+}
+
+.hero-content h1 span {
+  color: #0d9488;
+}
+
+.hero-content p {
+  max-width: 500px;
+  color: #688184;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.hero-primary,
+.hero-secondary {
+  text-decoration: none;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-primary {
+  background: #0d9488;
+  color: white;
+}
+
+.hero-secondary {
+  background: white;
+  color: #0d8178;
+  border: 1px solid #d1e9e5;
+}
+
+.hero-visual {
+  width: 300px;
+  min-width: 240px;
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.medical-circle {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #bcebe0, #d6ebfa);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.medical-cross {
+  width: 105px;
+  height: 105px;
+  border-radius: 28px;
+  background: #0d9488;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 75px;
+  box-shadow: 0 12px 30px #0d948833;
+}
+
+.floating-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px;
+  background: white;
+  border-radius: 11px;
+  box-shadow: 0 5px 20px #315d6320;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.heart-card {
+  top: 5px;
+  right: -65px;
+}
+
+.record-card {
+  bottom: 20px;
+  left: -75px;
+}
+
+.care-card {
+  bottom: -25px;
+  right: -45px;
+}
+
+.care-check {
+  color: #0d9488;
+  font-size: 18px;
+}
+
+.home-intro {
+  text-align: center;
+  margin: 55px 0 30px;
+}
+
+.home-intro > span {
+  color: #0d9488;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.home-intro h2 {
+  font-size: 26px;
+  margin: 10px 0;
+  color: #21434a;
+}
+
+.home-intro p {
+  color: #899b9e;
+  font-size: 13px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.feature-card {
+  background: white;
+  border: 1px solid #e6eeee;
+  padding: 23px 19px;
+  border-radius: 13px;
+  transition: 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #a9dcd4;
+  box-shadow: 0 10px 25px #315d6310;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #e7f7f4;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.feature-card h3 {
+  color: #285158;
+  font-size: 15px;
+  margin: 18px 0 10px;
+}
+
+.feature-card p {
+  color: #899b9e;
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 65px;
+}
+
+.feature-card a {
+  color: #0d9488;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.home-cta {
+  margin-top: 35px;
+  padding: 25px 30px;
+  border-radius: 14px;
+  background: #164c52;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-cta h2 {
+  color: white;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.home-cta p {
+  color: #c3dddd;
+  font-size: 12px;
+  margin: 0;
+}
+
+.home-cta a {
+  background: white;
+  color: #0d8178;
+  text-decoration: none;
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 950px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-section {
+    padding: 27px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-visual {
+    align-self: center;
+    width: 100%;
+  }
+
+  .home-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 450px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-intro h2 {
+    font-size: 21px;
+  }
+}
