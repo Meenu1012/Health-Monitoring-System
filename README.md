@@ -1,189 +1,194 @@
-# 🏥 Health Monitoring System
+# CarePulse – Healthcare & Health Monitoring System
 
-A full-stack **Health Monitoring System** built using the **MERN Stack** (MongoDB, Express.js, React.js, Node.js).
+A full-stack MERN application designed to simplify healthcare management through patient information management, health record tracking, user administration, and role-based access control.
 
-This application allows users to register and log in, manage patient records, enter health information, generate health reports, and visualize health statistics through charts.
+## 🌐 Live Application
 
----
+| Component | URL |
+|---|---|
+| Frontend | https://health-monitoring-system-rho.vercel.app |
+| Backend API | https://health-monitoring-system-1-dds8.onrender.com |
+| GitHub Repository | https://github.com/Meenu1012/Health-Monitoring-System |
 
-## 🚀 Features
+## 📌 Project Overview
 
-- 👤 User Registration and Login
-- ➕ Add Patient Details
-- ✏️ Update Patient Information
-- ❌ Delete Patient Information
-- ❤️ Health Data Entry
-- 📊 Health Reports
-- 📈 Health Monitoring Charts
-- 📋 Dashboard with Health Summary
-- 📱 User-friendly interface
+CarePulse is a healthcare management application developed using the MERN stack. It provides a centralized platform for managing patient details, monitoring health information, maintaining electronic health records, and managing healthcare users.
 
----
+The application includes authentication, role-based permissions, patient-user account linking, and an administrator interface for managing registered users.
 
-## 🛠 Technologies Used
+## ✨ Key Features
 
-### Frontend
+### 1. User Authentication
+- User registration and login.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected application routes.
 
-- React.js
-- React Router
-- Recharts
-- HTML
-- CSS
-- JavaScript
+### 2. Patient Management
+- Add and manage patient information.
+- View, update, and delete patient records.
+- Link patient records with registered user accounts.
+- Track the staff member who created a patient record.
 
-### Backend
+### 3. Health Records Management
+- Store patient health information.
+- Track blood pressure, heart rate, blood sugar, height, weight, and temperature.
+- Display patient health history.
+- Identify abnormal health readings through alerts.
 
-- Node.js
-- Express.js
+### 4. Role-Based Access Control (RBAC)
+Supports different user roles:
+- Admin
+- Doctor
+- Nurse
+- Receptionist
+- Patient
 
-### Database
+Access to protected features is controlled according to user permissions.
 
-- MongoDB Atlas
+### 5. Admin User Management
+- View registered users.
+- Display user role statistics.
+- Manage user roles.
+- Refresh user information.
+- Display success and error messages.
+- Protect administrative operations.
 
----
+### 6. Additional Healthcare Modules
+- Appointment Management
+- Electronic Health Records (EHR)
+- Clinical Notes
+- Billing Management
+- Reports
+- Health Analytics and Charts
 
-## 📂 Project Structure
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| Authentication | JWT, bcryptjs |
+| Routing | React Router |
+| Charts | Recharts |
+| API Communication | REST APIs |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
+
+## 🔐 Important Backend APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/users/register` | Register a user |
+| POST | `/api/users/login` | Authenticate a user |
+| GET | `/api/users` | Retrieve registered users (Admin) |
+| PATCH | `/api/users/:id/role` | Update a user's role (Admin) |
+| GET | `/api/patients` | Retrieve patient records |
+| POST | `/api/patients` | Add patient information |
+
+Additional APIs support health records, appointments, EHR, clinical notes, and billing.
+
+## 📁 Project Structure
 
 ```text
 Health-Monitoring-System/
 │
 ├── client/
-├── server/
-├── screenshots/
-│   ├── Home.png
-│   ├── register.png
-│   ├── login.png
-│   ├── dashboard.png
-│   ├── patient-details.png
-│   ├── health-form.png
-│   ├── health-report.png
-│   └── health-chart.png
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── App.js
+│       └── App.css
 │
-├── README.md
-├── package.json
-└── server.js
+├── server/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── server.js
+│   └── package.json
+│
+├── .gitignore
+└── README.md
 ```
 
----
+## ⚙️ Installation and Setup
 
-## 📸 Project Screenshots
+### Prerequisites
+- Node.js
+- npm
+- MongoDB Atlas account
+- Git
 
-### 🏠 Home Page
-
-![Home Page](screenshots/Home.png)
-
-### 📝 User Registration
-
-![User Registration](screenshots/register.png)
-
-### 🔐 User Login
-
-![User Login](screenshots/login.png)
-
-### 📊 Dashboard
-
-![Dashboard](screenshots/dashboard.png)
-
-### 👤 Patient Details
-
-![Patient Details](screenshots/patient-details.png)
-
-### ❤️ Health Data Entry
-
-![Health Data Entry](screenshots/health-form.png)
-
-### 📄 Health Report
-
-![Health Report](screenshots/health-report.png)
-
-### 📈 Health Chart
-
-![Health Chart](screenshots/health-chart.png)
-
----
-
-## ⚙️ Installation
-
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Meenu1012/Health-Monitoring-System.git
-```
-
-### Go to the Project Folder
-
-```bash
 cd Health-Monitoring-System
 ```
 
-### Install Backend Dependencies
+### 2. Backend Setup
 
 ```bash
+cd server
 npm install
 ```
 
-### Install Frontend Dependencies
+Create a `.env` file inside the server folder:
 
-```bash
-cd client
-npm install
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_private_secret
+PORT=5000
 ```
 
----
-
-## ▶️ Running the Application
-
-### Start Backend
-
-From the project root:
+Start the backend:
 
 ```bash
-npm start
+node server.js
 ```
 
-### Start Frontend
+### 3. Frontend Setup
 
 Open another terminal:
 
 ```bash
 cd client
+npm install
 npm start
 ```
 
----
+The frontend will run locally at:
 
-## 🌐 Live Demo
+`http://localhost:3000`
 
-### Frontend
+The backend will run locally at:
 
-https://health-monitoring-system-h0.vercel.app/
+`http://localhost:5000`
 
-### Backend API
+## 🚀 Deployment
 
-https://health-monitoring-system-0vmd.onrender.com/
+- **Frontend:** Deployed using Vercel.
+- **Backend:** Deployed using Render.
+- **Database:** Hosted on MongoDB Atlas.
 
----
+## 🔒 Security
 
-## 🚀 Future Enhancements
-
-- 📧 Email Notifications
-- 👨‍⚕️ Doctor Dashboard
-- 📅 Appointment Booking
-- ⚖️ BMI Calculator
-- 📄 PDF Report Download
-- 📱 Improved Mobile Responsive UI
-- 🔔 Health Reminders
-
----
+- Password hashing using bcryptjs.
+- JWT authentication.
+- Protected routes and authorization middleware.
+- Role-based access restrictions.
+- Validation of patient and user operations.
+- Sensitive environment variables maintained outside source control.
 
 ## 👩‍💻 Developer
 
-**Meenakshi**
+**Meenakshi Muthakani**
 
-GitHub: https://github.com/Meenu1012
+- GitHub: [Meenu1012](https://github.com/Meenu1012)
+- Project: [CarePulse – Health Monitoring System](https://github.com/Meenu1012/Health-Monitoring-System)
 
----
+## 🎯 Project Objective
 
-⭐ If you like this project, please give it a star on GitHub!
-
-Thank you for visiting the **Health Monitoring System** repository! 🏥❤️
+To develop a centralized healthcare management application that improves patient information management, supports health monitoring, and provides secure access to healthcare information through role-based user management.
